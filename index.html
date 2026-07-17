@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CI-EL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=DM+Mono:wght@300;400&family=Cormorant+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black:   #080808;
+    --cherry:  #6B0F14;
+    --crimson: #9B1A22;
+    --dim:     #111111;
+    --bone:    #E8E2D9;
+    --muted:   #6A6560;
+    --line:    rgba(107,15,20,0.3);
+  }
+
+  html {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--bone);
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+  }
+
+  section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 56px;
+  }
+
+  nav .nav-logo {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    color: var(--bone);
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  nav .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  nav .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  nav .nav-links a:hover { color: var(--bone); }
+
+  /* 01 HERO */
+  #hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    background: var(--black);
+  }
+
+  .hero-left {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://res.cloudinary.com/dobhd5dni/image/upload/v1782111418/ciel_tyiex3.webp');
+    background-size: cover;
+    background-position: center top;
+    filter: saturate(0.85) brightness(0.75);
+  }
+
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--black) 100%),
+                linear-gradient(to top, var(--black) 0%, transparent 25%);
+  }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 56px 72px 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(5.5rem, 11vw, 10.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--bone);
+    margin-bottom: 32px;
+  }
+
+  .hero-rule {
+    width: 48px;
+    height: 1px;
+    background: var(--cherry);
+    margin-bottom: 28px;
+  }
+
+  .hero-roles {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 48px;
+  }
+
+  .hero-roles span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #7A7570;
+    line-height: 1.75;
+    max-width: 320px;
+    border-left: 1px solid var(--line);
+    padding-left: 20px;
+  }
+
+  .hero-id {
+    position: absolute;
+    bottom: 72px;
+    left: 40px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.35;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* 02 ARTIST */
+  #artist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--dim);
+    min-height: 100vh;
+  }
+
+  .artist-photo-col {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .artist-photo-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://res.cloudinary.com/dobhd5dni/image/upload/v1782112006/ciel_2_ewc1ep.png');
+    background-size: cover;
+    background-position: center top;
+    filter: brightness(0.8);
+  }
+
+  .artist-photo-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--dim) 100%),
+                linear-gradient(to top, var(--dim) 0%, transparent 20%);
+  }
+
+  .artist-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 56px 80px 56px;
+    border-left: none;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    margin-bottom: 52px;
+  }
+
+  .artist-bio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    line-height: 1.9;
+    font-weight: 300;
+    color: var(--bone);
+    max-width: 500px;
+    margin-bottom: 52px;
+  }
+
+  .artist-bio em {
+    font-style: italic;
+    color: #9A9390;
+  }
+
+  .artist-stat-row {
+    display: flex;
+    gap: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+
+  .artist-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-value {
+    font-family: 'Cormorant SC', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--bone);
+    letter-spacing: 0.05em;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* 03 ALPHA */
+  #alpha {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 56px 80px;
+    min-height: 100vh;
+  }
+
+  .alpha-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 36px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+  }
+
+  .alpha-title {
+    font-family: 'Cormorant SC', serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--bone);
+  }
+
+  .alpha-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 8px;
+  }
+
+  .alpha-meta span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .alpha-meta .alpha-date { color: var(--crimson); }
+
+  .tracklist {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .tracklist tr {
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.25s;
+  }
+
+  .tracklist tr:hover { background: rgba(107,15,20,0.07); }
+
+  .tracklist td {
+    padding: 17px 0;
+    vertical-align: top;
+  }
+
+  .track-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    width: 44px;
+    padding-top: 20px;
+    opacity: 0.55;
+  }
+
+  .track-main {
+    padding-right: 32px;
+    min-width: 220px;
+  }
+
+  .track-name {
+    font-family: 'Cormorant SC', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--bone);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .track-name.title-track { color: var(--crimson); }
+
+  .track-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.46rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    border: 1px solid rgba(107,15,20,0.5);
+    padding: 2px 6px;
+    margin-top: 4px;
+    opacity: 0.85;
+  }
+
+  .track-credits {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    line-height: 2.1;
+  }
+
+  .track-credits strong {
+    color: #7A7570;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  /* 04 THE WORK */
+  #work {
+    background: var(--dim);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 56px 80px;
+    min-height: 100vh;
+  }
+
+  .work-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 52px;
+    max-width: 540px;
+    line-height: 1.8;
+  }
+
+  /* accordion */
+  .work-albums { width: 100%; }
+
+  .album-block {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .album-header {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition: background 0.2s;
+  }
+
+  .album-header:hover { background: rgba(107,15,20,0.06); padding-left: 8px; padding-right: 8px; }
+
+  .album-header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .album-title {
+    font-family: 'Cormorant SC', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--bone);
+    white-space: nowrap;
+  }
+
+  .album-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .album-header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .album-roles {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    color: var(--crimson);
+    text-align: right;
+  }
+
+  .album-chevron {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--cherry);
+    opacity: 0.6;
+    transition: transform 0.25s, opacity 0.2s;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .album-block.open .album-chevron {
+    transform: rotate(45deg);
+    opacity: 1;
+  }
+
+  /* track list — collapsed by default */
+  .album-tracks {
+    display: none;
+    padding: 0 0 20px 0;
+    border-top: 1px solid rgba(107,15,20,0.18);
+    margin-top: -1px;
+  }
+
+  .album-block.open .album-tracks { display: block; }
+
+  .track-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.035);
+  }
+
+  .track-row:last-child { border-bottom: none; }
+
+  .tr-name {
+    font-family: 'Cormorant SC', serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: var(--bone);
+    flex-shrink: 0;
+  }
+
+  .tr-name.title-track { color: var(--crimson); }
+
+  .tr-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.42rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cherry);
+    border: 1px solid rgba(107,15,20,0.45);
+    padding: 1px 5px;
+    margin-left: 8px;
+    vertical-align: middle;
+    opacity: 0.8;
+  }
+
+  .tr-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  /* disclaimer */
+  .disclaimer {
+    border-top: 1px solid var(--line);
+    padding: 28px 56px;
+    background: var(--black);
+  }
+
+  .disclaimer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    line-height: 2;
+    color: var(--muted);
+    opacity: 0.55;
+    max-width: 800px;
+  }
+
+  /* 05 MNEMOSYNE */
+  #mnemosyne {
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 56px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mnm-bg-text {
+    position: absolute;
+    bottom: -3rem;
+    left: -1rem;
+    font-family: 'Cormorant SC', serif;
+    font-size: clamp(5rem, 17vw, 17rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: rgba(107,15,20,0.042);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+
+  .mnm-content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+  }
+
+  .mnm-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 1.65vw, 1.38rem);
+    line-height: 2.1;
+    font-weight: 300;
+    color: var(--bone);
+    margin-bottom: 60px;
+  }
+
+  .mnm-text p { margin-bottom: 28px; }
+  .mnm-text p:last-child {
+    margin-bottom: 0;
+    font-style: italic;
+    color: #7A7570;
+  }
+
+  .mnm-footer-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+
+  .mnm-link-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .mnm-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .mnm-link:hover { color: var(--bone); border-color: rgba(232,226,217,0.25); }
+
+  /* FOOTER */
+  footer {
+    scroll-snap-align: start;
+    background: var(--black);
+    border-top: 1px solid var(--line);
+    padding: 44px 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left { display: flex; flex-direction: column; gap: 8px; }
+  .footer-handle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+  .footer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cherry);
+  }
+  .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .footer-cherry { font-size: 1rem; opacity: 0.6; }
+  .footer-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.4;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    /* Nav — keep logo, stack links small below */
+    nav {
+      padding: 18px 24px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(8px);
+    }
+    nav .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav .nav-links a {
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+    }
+
+    /* Hero — photo full bleed, text over bottom */
+    #hero {
+      grid-template-columns: 1fr;
+      min-height: 100svh;
+    }
+    .hero-left {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-photo {
+      filter: saturate(0.8) brightness(0.55);
+    }
+    .hero-photo::after {
+      background: linear-gradient(to top, var(--black) 20%, rgba(8,8,8,0.3) 70%, transparent 100%);
+    }
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      padding: 140px 24px 56px;
+      justify-content: flex-end;
+      min-height: 100svh;
+    }
+    .hero-eyebrow { font-size: 0.65rem; margin-bottom: 16px; }
+    .hero-name { font-size: clamp(4.5rem, 22vw, 7rem); margin-bottom: 20px; }
+    .hero-rule { margin-bottom: 20px; }
+    .hero-roles { margin-bottom: 32px; gap: 8px; }
+    .hero-roles span { font-size: 0.65rem; color: #9A9390; }
+    .hero-tagline { font-size: 1rem; max-width: 100%; }
+    .hero-id { display: none; }
+
+    /* Artist — stack: photo on top, text below */
+    #artist {
+      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
+    }
+    .artist-photo-col {
+      height: 75vw;
+      min-height: 300px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .artist-photo-img {
+      position: absolute;
+      inset: 0;
+      background-position: center 15%;
+    }
+    .artist-photo-img::after {
+      background: linear-gradient(to top, var(--dim) 0%, transparent 40%);
+    }
+    .artist-text {
+      padding: 40px 24px 60px;
+      border-top: 1px solid var(--line);
+    }
+    .section-label { font-size: 0.62rem; margin-bottom: 32px; }
+    .artist-bio { font-size: 1.05rem; line-height: 1.85; margin-bottom: 36px; }
+    .artist-stat-row { flex-wrap: wrap; gap: 28px; }
+    .stat-value { font-size: 1.2rem; }
+    .stat-label { font-size: 0.6rem; }
+
+    /* Work section — readable on mobile */
+    #work { padding: 100px 20px 60px; }
+    .work-intro { font-size: 0.95rem; margin-bottom: 36px; }
+
+    .album-header { padding: 18px 0; gap: 12px; }
+    .album-header-left { flex-direction: column; gap: 4px; }
+    .album-title { font-size: 1rem; }
+    .album-sub { font-size: 0.6rem; white-space: normal; }
+    .album-header-right { flex-direction: row; gap: 12px; }
+    .album-roles { font-size: 0.55rem; text-align: right; }
+
+    .track-row { flex-direction: column; gap: 4px; padding: 12px 0; }
+    .tr-name { font-size: 0.88rem; }
+    .tr-role { font-size: 0.58rem; text-align: left; color: #5A5550; }
+
+    .disclaimer { padding: 24px; }
+    .disclaimer p { font-size: 0.55rem; line-height: 1.85; opacity: 0.5; }
+
+    /* Mnemosyne */
+    #mnemosyne { padding: 100px 24px 60px; }
+    .mnm-text { font-size: 1rem; line-height: 1.9; margin-bottom: 44px; }
+    .mnm-text p { margin-bottom: 20px; }
+    .mnm-bg-text { font-size: 4.5rem; bottom: -1rem; }
+    .mnm-link-label { font-size: 0.6rem; }
+    .mnm-link { font-size: 0.65rem; }
+
+    footer {
+      padding: 36px 24px;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .footer-right { align-items: flex-start; }
+    .footer-handle { font-size: 0.65rem; }
+    .footer-label { font-size: 0.58rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">CI-EL</a>
+  <ul class="nav-links">
+    <li><a href="#artist">Artist</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#mnemosyne">Mnemosyne</a></li>
+  </ul>
+</nav>
+
+<!-- 01 HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-photo"></div>
+  </div>
+  <div class="hero-right">
+    <p class="hero-eyebrow">MNM-001 &nbsp;·&nbsp; Seoul &nbsp;·&nbsp; Est. 2026</p>
+    <h1 class="hero-name">CI-EL</h1>
+    <div class="hero-rule"></div>
+    <div class="hero-roles">
+      <span>Artist</span>
+      <span>Producer</span>
+      <span>Creative Director</span>
+      <span>CEO &amp; Co-Founder</span>
+    </div>
+    <p class="hero-tagline">She built the room where the conditions were finally right.</p>
+    <span class="hero-id">MNM-001 &nbsp;·&nbsp; ANTIQUE CRIMSON</span>
+  </div>
+</section>
+
+<!-- 02 ARTIST -->
+<section id="artist">
+  <div class="artist-photo-col">
+    <div class="artist-photo-img"></div>
+  </div>
+  <div class="artist-text">
+    <p class="section-label">The Artist</p>
+    <p class="artist-bio">
+      Born in Seoul. Raised in Tokyo, then Paris, then back to a Korea she had to rebuild in her own mouth.<br><br>
+      She produces, writes, and directs — not as separate disciplines. As one instinct. Everything she makes carries her name on every part of it. That was always the condition.<br><br>
+      It took a while to find the room where that was possible. <em>She built the room.</em>
+    </p>
+    <div class="artist-stat-row">
+      <div class="artist-stat">
+        <span class="stat-value">11</span>
+        <span class="stat-label">Tracks on Alpha</span>
+      </div>
+      <div class="artist-stat">
+        <span class="stat-value">2026</span>
+        <span class="stat-label">Mnemosyne Founded</span>
+      </div>
+      <div class="artist-stat">
+        <span class="stat-value">Seoul</span>
+        <span class="stat-label">Based</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE WORK -->
+<section id="work">
+  <p class="section-label">The Work</p>
+  <p class="work-intro">Every credit is exactly that. No ghost credits. No borrowed names. If it says CI-EL, she was in the room and she did the work.</p>
+
+  <div class="work-albums">
+
+    <!-- ALPHA -->
+    <div class="album-block">
+      <button class="album-header" aria-expanded="false">
+        <div class="album-header-left">
+          <span class="album-title">Alpha</span>
+          <span class="album-sub">CI-EL &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; 11 tracks</span>
+        </div>
+        <div class="album-header-right">
+          <span class="album-roles">Artist · Producer · Writer · Director</span>
+          <span class="album-chevron">+</span>
+        </div>
+      </button>
+      <div class="album-tracks">
+        <div class="track-row">
+          <span class="tr-name">Spicy</span>
+          <span class="tr-role">Written · Produced w/ AUGUST · Arranged w/ ARÈS</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Lover Like Me</span>
+          <span class="tr-role">Written w/ JASS · Produced w/ SHAWN</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Chuck</span>
+          <span class="tr-role">Written w/ Violet · Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">XAI</span>
+          <span class="tr-role">Written w/ Violet</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Let It</span>
+          <span class="tr-role">Written w/ ARÈS · Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name title-track">Tie a Cherry <span class="tr-badge">Title</span></span>
+          <span class="tr-role">Written · Produced w/ AUGUST · Directed by Vaun</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Paradise</span>
+          <span class="tr-role">Written w/ CELENE</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">My Way</span>
+          <span class="tr-role">Written</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Siren</span>
+          <span class="tr-role">Written w/ NARI</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">HWA · 화 · 花 <span class="tr-badge">Pre-Release</span></span>
+          <span class="tr-role">Written w/ AUGUST · Produced w/ AUGUST · Directed by Vaun</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">5 Star</span>
+          <span class="tr-role">Written w/ NARI · Produced</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUGUST -->
+    <div class="album-block">
+      <button class="album-header" aria-expanded="false">
+        <div class="album-header-left">
+          <span class="album-title">August</span>
+          <span class="album-sub">AUGUST &nbsp;·&nbsp; 2026</span>
+        </div>
+        <div class="album-header-right">
+          <span class="album-roles">Producer · Writer · Director</span>
+          <span class="album-chevron">+</span>
+        </div>
+      </button>
+      <div class="album-tracks">
+        <div class="track-row">
+          <span class="tr-name">Agust D</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Burn It</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">People</span>
+          <span class="tr-role">Written</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Interlude: Set Me Free</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Shadow MV</span>
+          <span class="tr-role">Directed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VI -->
+    <div class="album-block">
+      <button class="album-header" aria-expanded="false">
+        <div class="album-header-left">
+          <span class="album-title">Descent</span>
+          <span class="album-sub">VI &nbsp;·&nbsp; 2026</span>
+        </div>
+        <div class="album-header-right">
+          <span class="album-roles">Producer</span>
+          <span class="album-chevron">+</span>
+        </div>
+      </button>
+      <div class="album-tracks">
+        <div class="track-row">
+          <span class="tr-name">Dark Romance</span>
+          <span class="tr-role">Produced</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- JASS -->
+    <div class="album-block">
+      <button class="album-header" aria-expanded="false">
+        <div class="album-header-left">
+          <span class="album-title">With Love, J.</span>
+          <span class="album-sub">JASS &nbsp;·&nbsp; 2026</span>
+        </div>
+        <div class="album-header-right">
+          <span class="album-roles">Producer · Composer</span>
+          <span class="album-chevron">+</span>
+        </div>
+      </button>
+      <div class="album-tracks">
+        <div class="track-row">
+          <span class="tr-name">Fly</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Golden Sky</span>
+          <span class="tr-role">Composed</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ØISYZ -->
+    <div class="album-block">
+      <button class="album-header" aria-expanded="false">
+        <div class="album-header-left">
+          <span class="album-title">After Cry</span>
+          <span class="album-sub">ØISYZ &nbsp;·&nbsp; 2026</span>
+        </div>
+        <div class="album-header-right">
+          <span class="album-roles">Producer</span>
+          <span class="album-chevron">+</span>
+        </div>
+      </button>
+      <div class="album-tracks">
+        <div class="track-row">
+          <span class="tr-name">Mama I'm Alright</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Shapeshifter</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Moves Like Ciara</span>
+          <span class="tr-role">Produced</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ÆRA -->
+    <div class="album-block">
+      <button class="album-header" aria-expanded="false">
+        <div class="album-header-left">
+          <span class="album-title">Savage</span>
+          <span class="album-sub">ÆRA &nbsp;·&nbsp; 2026</span>
+        </div>
+        <div class="album-header-right">
+          <span class="album-roles">Producer</span>
+          <span class="album-chevron">+</span>
+        </div>
+      </button>
+      <div class="album-tracks">
+        <div class="track-row">
+          <span class="tr-name">Savage</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">I'll Make You Cry</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Black Mamba</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Next Level</span>
+          <span class="tr-role">Produced</span>
+        </div>
+        <div class="track-row">
+          <span class="tr-name">Hot Air Balloon</span>
+          <span class="tr-role">Produced</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.album-header').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const block = btn.parentElement;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      // close all
+      document.querySelectorAll('.album-header').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        b.parentElement.classList.remove('open');
+      });
+      // open this one if it was closed
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        block.classList.add('open');
+      }
+    });
+  });
+</script>
+
+<!-- 05 MNEMOSYNE -->
+<section id="mnemosyne">
+  <div class="mnm-bg-text">MNEMOSYNE</div>
+  <div class="mnm-content">
+    <p class="section-label">Mnemosyne</p>
+    <div class="mnm-text">
+      <p>I spent years inside systems that owned what I made. The sound. The image. The rights. The story they told about me. I made it work until I couldn't. Then August and I built this.</p>
+      <p>Mnemosyne is named after the Titan goddess of memory — mother of the nine Muses, origin of everything creative. Because that's what this is. Not a business. A memory that refused to be taken.</p>
+      <p>Every artist here controls what they make. Full authorship. No compromise on that. The standard is high because what we're building deserves it.</p>
+      <p>From memory, everything is made.</p>
+    </div>
+    <div class="mnm-footer-row">
+      <span class="mnm-link-label">Label</span>
+      <a href="https://www.mnemosynekr.top" class="mnm-link" target="_blank">mnemosynekr.top</a>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <p>CI-EL is a fictional original character inspired by Lee Chaerin — CL of 2NE1. This is a creative writing and roleplay account. Nothing here is real, affiliated with, or endorsed by CL, 2NE1, or any related entity. No real events, statements, or relationships are represented or implied. MNEMOSYNE is a fictional independent label created for roleplay and creative writing. All artists and releases within this universe are works of fiction.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <span class="footer-handle">@dcielgzb</span>
+    <span class="footer-label">Mnemosyne · Seoul · Est. 2026</span>
+  </div>
+  <div class="footer-right">
+    <span class="footer-cherry">🍒</span>
+    <span class="footer-location">MNM-001</span>
+  </div>
+</footer>
+
+</body>
+</html>
